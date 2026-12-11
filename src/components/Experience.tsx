@@ -18,7 +18,7 @@ export function Experience() {
       </Reveal>
 
       <ol className="relative space-y-14 border-l border-stone-200 pl-6 sm:space-y-16 sm:pl-10 md:border-none md:pl-0 dark:border-white/10">
-        {experience.map((job, index) => (
+        {experience.map((job) => (
           <li key={job.role + job.org} className="relative md:grid md:grid-cols-[220px_1fr] md:gap-12">
             <span
               aria-hidden="true"
@@ -46,7 +46,7 @@ export function Experience() {
                 ))}
               </ul>
 
-              {index === 0 && <PipelineStages />}
+              {job.caseStudy && <PipelineStages />}
 
               {job.stack && (
                 <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Technologies">

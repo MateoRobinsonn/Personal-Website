@@ -22,6 +22,8 @@ export type Experience = {
   summary: string
   bullets: string[]
   stack?: string[]
+  /** Show the ingestion-pipeline case study under this role. */
+  caseStudy?: boolean
 }
 
 export const experience: Experience[] = [
@@ -38,6 +40,20 @@ export const experience: Experience[] = [
       'Designed idempotent updates and failure tracking using Drive file IDs, database upserts, sync statuses, and error logging to prevent duplicates and surface failed document processing.',
     ],
     stack: ['TypeScript', 'Cloudflare Workers', 'Queues', 'R2', 'D1', 'Google Drive API', 'Next.js', 'Firebase'],
+    caseStudy: true,
+  },
+  {
+    role: 'Robotics Teacher',
+    org: 'AI & Robotics Academy',
+    location: 'Seattle, WA',
+    period: 'Oct 2026 – Present',
+    summary:
+      'Part-time. I teach elementary school students robotics, engineering, and programming through hands-on STEM projects.',
+    bullets: [
+      'Guide students in designing, assembling, and programming robotic systems using motors, gears, batteries, and microcontrollers.',
+      'Provide individualized technical guidance, encouraging computational thinking, creative problem-solving, and collaborative learning.',
+      'Facilitate an eight-week STEM curriculum that connects engineering principles to real-world applications.',
+    ],
   },
   {
     role: 'Student Technician',
