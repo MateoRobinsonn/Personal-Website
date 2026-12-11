@@ -94,3 +94,19 @@ export function ArrowDownIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   )
 }
+
+export function CheckIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+  )
+}
+
+export function ArrowUpRightIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+  )
+}

@@ -1,84 +1,80 @@
 import { profile } from '../data/resume'
 import { ArrowDownIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from './icons'
+import { PipelineCard } from './PipelineCard'
+
+const socialLink =
+  'inline-flex h-10 w-10 items-center justify-center rounded-full text-stone-500 transition-colors hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white'
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden px-5 pb-20 pt-20 sm:pt-28">
-      {/* Soft, static gradient glow — no animation loop, cheap to render. */}
+    <section id="top" className="relative overflow-hidden">
+      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-40 -z-10 flex justify-center blur-3xl"
-      >
-        <div className="h-72 w-[42rem] rounded-full bg-gradient-to-tr from-brand-400/30 via-brand-500/20 to-purple-400/20 dark:from-brand-500/20 dark:via-brand-600/15 dark:to-purple-500/15" />
-      </div>
+        className="pointer-events-none absolute -top-32 right-[-10%] -z-10 h-[28rem] w-[28rem] rounded-full bg-brand-300/25 blur-3xl dark:bg-brand-500/10"
+      />
 
-      <div className="mx-auto max-w-5xl">
-        <p className="animate-fade-up font-mono text-sm text-brand-600 opacity-0 dark:text-brand-400">
-          Hi, I&apos;m {profile.name.split(' ')[0]} — {profile.role}
-        </p>
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:pb-28 lg:pt-24">
+        <div>
+          <p className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white/70 py-1 pl-2 pr-3 text-xs font-medium text-stone-600 opacity-0 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-300">
+            <span className="animate-pulse-dot h-2 w-2 rounded-full bg-brand-400" />
+            {profile.availability}
+          </p>
 
-        <h1
-          className="animate-fade-up mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 opacity-0 sm:text-5xl dark:text-white"
-          style={{ animationDelay: '80ms' }}
-        >
-          I build reliable full-stack software and I&apos;m looking for my next SWE role.
-        </h1>
-
-        <p
-          className="animate-fade-up mt-5 max-w-2xl text-lg leading-relaxed text-slate-600 opacity-0 dark:text-slate-400"
-          style={{ animationDelay: '160ms' }}
-        >
-          {profile.tagline} I care about clean architecture, dependable systems, and shipping things
-          real users actually use.
-        </p>
-
-        <div
-          className="animate-fade-up mt-8 flex flex-wrap items-center gap-3 opacity-0"
-          style={{ animationDelay: '240ms' }}
-        >
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-brand-600/20 transition-colors hover:bg-brand-700"
+          <h1
+            className="animate-fade-up mt-6 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.035em] text-stone-900 opacity-0 sm:text-6xl dark:text-white"
+            style={{ animationDelay: '80ms' }}
           >
-            View Projects
-            <ArrowDownIcon className="h-4 w-4" />
-          </a>
-          <a
-            href={profile.resumeUrl}
-            download
-            className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-400 hover:text-brand-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-brand-500 dark:hover:text-brand-400"
-          >
-            <DownloadIcon className="h-4 w-4" />
-            Resume
-          </a>
+            Interfaces people enjoy,{' '}
+            <span className="font-serif text-[1.08em] font-normal italic tracking-normal text-brand-600 dark:text-brand-300">
+              systems
+            </span>{' '}
+            that hold up.
+          </h1>
 
-          <div className="ml-1 flex items-center gap-1">
+          <p
+            className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-stone-600 opacity-0 sm:text-lg dark:text-stone-400"
+            style={{ animationDelay: '160ms' }}
+          >
+            I&apos;m {profile.name.split(' ')[0]}, a {profile.tagline}
+          </p>
+
+          <div
+            className="animate-fade-up mt-9 flex flex-wrap items-center gap-3 opacity-0"
+            style={{ animationDelay: '240ms' }}
+          >
             <a
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-stone-900/10 transition-colors hover:bg-stone-800 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-200"
             >
-              <GitHubIcon className="h-5 w-5" />
+              See my work
+              <ArrowDownIcon className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             </a>
             <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+              href={profile.resumeUrl}
+              download
+              className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white/60 px-5 py-3 text-sm font-semibold text-stone-800 transition-colors hover:border-stone-900 dark:border-white/15 dark:bg-transparent dark:text-stone-100 dark:hover:border-white"
             >
-              <LinkedInIcon className="h-5 w-5" />
+              <DownloadIcon className="h-4 w-4" />
+              Résumé
             </a>
-            <a
-              href={`mailto:${profile.email}`}
-              aria-label="Email"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
-            >
-              <MailIcon className="h-5 w-5" />
-            </a>
+
+            <div className="flex items-center gap-0.5 sm:ml-2">
+              <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={socialLink}>
+                <GitHubIcon className="h-5 w-5" />
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={socialLink}>
+                <LinkedInIcon className="h-5 w-5" />
+              </a>
+              <a href={`mailto:${profile.email}`} aria-label="Email" className={socialLink}>
+                <MailIcon className="h-5 w-5" />
+              </a>
+            </div>
           </div>
+        </div>
+
+        <div className="animate-fade-up opacity-0" style={{ animationDelay: '320ms' }}>
+          <PipelineCard />
         </div>
       </div>
     </section>
